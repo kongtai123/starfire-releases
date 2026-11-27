@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>小神龟 · 官方下载</title>
+<style>
+  :root { color-scheme: light; --accent:#008c70; --bg:#f4f6f8; --card:#ffffff; --line:#e5e8ec; --text:#172027; --muted:#626e7b; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: 16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); padding-bottom:60px; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px; }
+  header { text-align:center; padding: 40px 0 8px; }
+  .logo { width:84px; height:84px; border-radius:22px; background:var(--accent); color:#fff; font-size:44px; line-height:84px; margin:0 auto 16px; }
+  h1 { font-size: 32px; letter-spacing: 1px; }
+  .tagline { color: var(--muted); margin-top: 6px; }
+  .ver { display:inline-block; margin-top:10px; padding:4px 14px; border-radius:999px; background:#e6f4f1; color:var(--accent); font-size:14px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap:16px; margin-top:28px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; display:flex; flex-direction:column; gap:8px; }
+  .card h2 { font-size:20px; }
+  .card p { color:var(--muted); font-size:14px; flex:1; }
+  .card a.btn { display:block; text-align:center; background:var(--accent); color:#fff; text-decoration:none; padding:12px; border-radius:12px; font-weight:600; font-size:16px; }
+  .card a.btn:hover { opacity:.9; }
+  .note { margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 20px; color:var(--muted); font-size:14px; }
+  .note b { color:var(--text); }
+  .back { position:fixed; top:max(10px, env(safe-area-inset-top)); left:10px; z-index:9; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:8px 16px; font-size:14px; color:var(--accent); cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.08); }
+  footer { text-align:center; color:var(--muted); font-size:13px; margin-top:32px; }
+</style>
+</head>
+<body>
+<button class="back" type="button" onclick="history.back()">‹ 返回</button>
+<div class="wrap">
+  <header>
+    <div class="logo">🐢</div>
+    <h1>小神龟</h1>
+    <p class="tagline">全平台客户端官方下载</p>
+    <span class="ver" id="version">正在获取最新版本…</span>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h2>🤖 Android</h2>
+      <p>Android 7.0 及以上，APK 直接覆盖安装，设置里可一键检查更新。</p>
+      <a class="btn" href="https://github.com/kongtai123/starfire-releases/releases/latest/download/Calculator_1.9.34_build33_Android7.apk">下载 Android APK</a>
+    </div>
+    <div class="card">
+      <h2>🍎 iPhone / iPad</h2>
+      <p>iOS 16 及以上，未签名 IPA，请使用巨魔（TrollStore）等工具安装。</p>
+      <a class="btn" href="https://github.com/kongtai123/starfire-releases/releases/latest/download/Calculator_1.9.34_build38_iOS16_clean.ipa">下载 iOS IPA</a>
+    </div>
+    <div class="card">
+      <h2>🪟 Windows</h2>
+      <p>Windows 10/11 64 位安装包，支持应用内自动检查更新。</p>
+      <a class="btn" href="https://github.com/kongtai123/starfire-releases/releases/latest/download/XiaoShenGui_1.9.34_x64-setup.exe">下载 Windows 安装包</a>
+    </div>
+    <div class="card">
+      <h2>💻 macOS</h2>
+      <p>Apple Silicon（M 系列）芯片，DMG 拖入 Applications 安装，支持自动更新。</p>
+      <a class="btn" href="https://github.com/kongtai123/starfire-releases/releases/latest/download/XiaoShenGui_1.9.34_aarch64.dmg">下载 macOS DMG</a>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>检查更新说明：</b>Windows / macOS 在应用内即可自动检测新版本；Android 在「设置 → 关于 → 检查更新」中检测，检测到新版本后只会下载安卓 APK 安装包；iPhone / iPad 使用巨魔重新安装上方 IPA 即可升级。<br/>
+    <b>文件校验：</b>所有安装包的 SHA256 见 <a href="https://github.com/kongtai123/starfire-releases/releases/latest" target="_blank" rel="noreferrer">GitHub Releases</a> 的 SHA256SUMS.txt。
+  </div>
+
+  <footer>小神龟 · 基于 Matrix 开放协议</footer>
+</div>
+<script>
+  fetch('https://api.github.com/repos/kongtai123/starfire-releases/releases/latest')
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(d => {
+      const v = (d.tag_name || '').replace(/^v/i, '');
+      if (v) document.getElementById('version').textContent = '最新版本 v' + v;
+    })
+    .catch(() => {
+      document.getElementById('version').textContent = '最新版本 v1.9.34';
+    });
+</script>
+</body>
+</html>
