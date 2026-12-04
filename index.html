@@ -22,6 +22,8 @@
   .card a.btn:hover { opacity:.9; }
   .note { margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 20px; color:var(--muted); font-size:14px; }
   .note b { color:var(--text); }
+  .tip { margin-top:20px; background:#fff8e6; border:1px solid #f0d9a0; border-radius:12px; padding:14px 18px; color:#6b5a2a; font-size:14px; }
+  .tip b { color:#8a6d1f; }
   .back { position:fixed; top:max(10px, env(safe-area-inset-top)); left:10px; z-index:9; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:8px 16px; font-size:14px; color:var(--accent); cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.08); }
   footer { text-align:center; color:var(--muted); font-size:13px; margin-top:32px; }
 </style>
@@ -35,6 +37,10 @@
     <p class="tagline">全平台客户端官方下载</p>
     <span class="ver" id="version">正在获取最新版本…</span>
   </header>
+
+  <div class="tip">
+    <b>首次登录提示：</b>第一次登录时，加载消息窗口会比较慢（取决于账号的消息数量），这是正常现象。请耐心等待加载完成，期间不要退出 App，否则需要重新加载。
+  </div>
 
   <div class="grid">
     <div class="card">
